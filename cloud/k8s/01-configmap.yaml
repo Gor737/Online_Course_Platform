@@ -1,0 +1,18 @@
+# ConfigMap = ոչ գաղտնի կարգավորումներ (env փոփոխականներ), որոնք կոդից դուրս են
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: online-course
+data:
+  PORT: "3000"
+  DB_HOST: "postgres"          # Service-ի անունը. Kubernetes DNS-ը այն դարձնում է IP
+  DB_PORT: "5432"
+  DB_NAME: "online_course"
+  DB_DIALECT: "postgres"
+  DB_DEFAULT_NAME: "postgres"
+  JWT_EXPIRES_IN: "15m"
+  JWT_REFRESH_EXPIRES_IN: "7d"
+  KAFKA_ENABLED: "true"
+  KAFKA_BROKERS: "kafka:9092"  # Kafka Service-ի անունը և port-ը
+  KAFKA_TOPIC: "enrollment-events"

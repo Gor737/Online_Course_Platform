@@ -1,0 +1,5 @@
+# Namespace = առանձին «տարածք» cluster-ի ներսում. մեր նախագծի բոլոր object-ները այստեղ են
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: online-course

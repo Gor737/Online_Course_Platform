@@ -1,0 +1,7 @@
+node_modules
+.env
+.DS_Store
+*.log
+
+# root .gitignore ignores seed.js; this one is demo-only and is needed in Kubernetes
+!course-api/src/seed.js

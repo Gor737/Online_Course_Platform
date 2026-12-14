@@ -1,0 +1,29 @@
+# CONSUMER. կարդում է Kafka-ից, պահում է ծանուցումներ և ստեղծում սերտիֆիկատներ.
+# Service չունի, քանի որ ոչ ոք նրան HTTP-ով չի դիմում. նա ինքն է «քաշում» հաղորդագրությունները Kafka-ից.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-service
+  namespace: online-course
+spec:
+  replicas: 2            # 2 consumer նույն group-ում. Kafka-ն partition-ները կբաժանի նրանց միջև
+  selector:
+    matchLabels:
+      app: notification-service
+  template:
+    metadata:
+      labels:
+        app: notification-service
+    spec:
+      containers:
+        - name: notification-service
+          image: afyan/notification-service:1.0
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: { name: app-config }
+            - secretRef: { name: app-secret }
+          env:
+            - name: KAFKA_CLIENT_ID
+              value: "notification-service"
+            - name: KAFKA_GROUP_ID
+              value: "notification-service"
